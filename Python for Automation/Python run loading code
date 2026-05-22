@@ -1,0 +1,138 @@
+"""
+Healthcare Data Warehouse - Full ETL Pipeline Runner
+===================================================
+Connects to SQL Server and sequentially executes the Staging, 
+Bronze, and Silver load pipelines.
+Generates terminal outputs and an external log file.
+
+Requirements:
+    pip install pyodbc pandas tabulate
+"""
+
+import pyodbc
+import pandas as pd
+from tabulate import tabulate
+from datetime import datetime
+import sys
+import logging
+import warnings
+
+
+warnings.filterwarnings('ignore', category=UserWarning)
+
+# ─────────────────────────────────────────────
+# 1. LOGGING CONFIGURATION
+# ─────────────────────────────────────────────
+logging.basicConfig(
+    filename='healthcare_pipeline.log',
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    datefmt='%Y-%m-%d %H:%M:%S'
+)
+
+# ─────────────────────────────────────────────
+# 2. CONNECTION SETTINGS
+# ─────────────────────────────────────────────
+SERVER   = r"DESKTOP-AI083LI\SQLEXPRESS"  
+DATABASE = "HealthcareDataWarehouse"
+
+CONNECTION_STRING = (
+    f"DRIVER={{ODBC Driver 17 for SQL Server}};"
+    f"SERVER={SERVER};"
+    f"DATABASE={DATABASE};"
+    f"Trusted_Connection=yes;"
+)
+
+# ─────────────────────────────────────────────
+# 3. HELPER FUNCTION
+# ─────────────────────────────────────────────
+def section(title: str) -> None:
+    print(f"\n{'='*65}")
+    print(f"  {title}")
+    print(f"{'='*65}")
+
+# ─────────────────────────────────────────────
+# 4. MAIN PIPELINE RUNNER
+# ─────────────────────────────────────────────
+def run_pipeline() -> None:
+    logging.info("=== Started Full ETL Pipeline Run ===")
+    section("Healthcare Data Warehouse - Full ETL Pipeline")
+    print(f"  Started at : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"  Server     : {SERVER}")
+    print(f"  Database   : {DATABASE}")
+
+    # Layers
+    layers = [
+        ("Staging", "ops.sp_run_healthcare_staging_load"),
+        ("Bronze", "ops.sp_run_healthcare_bronze_load"),
+        ("Silver", "ops.sp_run_healthcare_silver_load")
+    ]
+
+    try:
+        # ── Connect ───────────────────────────
+        print("\n[1/3] Connecting to SQL Server ...")
+        conn = pyodbc.connect(CONNECTION_STRING, timeout=0)
+        conn.autocommit = True          
+        cursor = conn.cursor()
+        print("      ✔ Connected successfully.")
+        logging.info(f"Connected to Database: {DATABASE} on Server: {SERVER}")
+
+        # ── Execute Pipeline Layers sequentially ──
+        print("\n[2/3] Executing ETL Layers ...")
+        
+        for layer_name, sp_name in layers:
+            print(f"      ► Running {layer_name} Layer...")
+            logging.info(f"Starting execution of {layer_name} layer via {sp_name}")
+            try:
+                cursor.execute(f"EXEC {sp_name};")
+                print(f"        ✔ {layer_name} Layer completed.")
+                logging.info(f"Successfully completed {layer_name} layer.")
+            except Exception as layer_err:
+                error_msg = f"Failed at {layer_name} Layer: {layer_err}"
+                print(f"        ❌ {error_msg}")
+                logging.error(error_msg)
+                sys.exit(1)
+
+        # ── Fetch & Display Logs from Database ────────
+        section("[3/3] Pipeline Database Logs (Most Recent Jobs)")
+
+        job_df = pd.read_sql(
+            """
+            SELECT TOP 5
+                pipeline_name,
+                status,
+                CONVERT(VARCHAR, started_at, 120)  AS started_at,
+                CONVERT(VARCHAR, ended_at,   120)  AS ended_at,
+                duration_sec
+            FROM ops.job_runs
+            ORDER BY started_at DESC
+            """,
+            conn
+        )
+        print(tabulate(job_df, headers="keys", tablefmt="rounded_outline", showindex=False))
+
+        # ── Final status ──────────────────────
+        section("Result")
+        print(f"  ✅  Configured Layers completed SUCCESSFULLY.")
+        logging.info("=== Full ETL Pipeline Run Completed Successfully ===")
+
+        cursor.close()
+        conn.close()
+
+    except pyodbc.Error as db_err:
+        section("Database Connection Error")
+        print(f"  ❌  Could not connect or execute:\n      {db_err}")
+        logging.critical(f"Database Connection Error: {db_err}")
+        sys.exit(1)
+
+    except Exception as ex:
+        section("Unexpected Error")
+        print(f"  ❌  {ex}")
+        logging.critical(f"Unexpected Error: {ex}")
+        sys.exit(1)
+
+# ─────────────────────────────────────────────
+# 5. ENTRY POINT
+# ─────────────────────────────────────────────
+if __name__ == "__main__":
+    run_pipeline()
