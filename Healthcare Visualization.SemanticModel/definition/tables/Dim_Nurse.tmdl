@@ -1,0 +1,48 @@
+table Dim_Nurse
+	lineageTag: b0d67479-6ac5-4de0-8fa8-7db0979115d1
+
+	column nurse_id
+		dataType: string
+		lineageTag: 91a0d7be-1bb3-4bba-97b1-cc8d8ad0efae
+		summarizeBy: none
+		sourceColumn: nurse_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nurse_name
+		dataType: string
+		lineageTag: 3c150b99-3fca-4afe-90a2-58b6f95f0f7d
+		summarizeBy: none
+		sourceColumn: nurse_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column nurse_role
+		dataType: string
+		lineageTag: ed4b3380-336b-4d0c-8fdc-57f3086dee39
+		summarizeBy: none
+		sourceColumn: nurse_role
+
+		annotation SummarizationSetBy = Automatic
+
+	column nurse_unit
+		dataType: string
+		lineageTag: a777358b-c2fa-4f01-a38b-b80b64ce41b2
+		summarizeBy: none
+		sourceColumn: nurse_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Nurse = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS01", "HealthcareDataWarehouse"),
+				    gold_vw_Dim_Nurse = Source{[Schema="gold",Item="vw_Dim_Nurse"]}[Data]
+				in
+				    gold_vw_Dim_Nurse
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

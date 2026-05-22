@@ -1,0 +1,32 @@
+table Dim_Payer
+	lineageTag: 38f337b6-70f4-46d1-9c6d-000457c489bf
+
+	column payer_id
+		dataType: string
+		lineageTag: 1f69d452-f10e-491f-8257-2008cddb167b
+		summarizeBy: none
+		sourceColumn: payer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column payer
+		dataType: string
+		lineageTag: 2fd9ce7f-e47d-4d84-a536-a10fe9f003c1
+		summarizeBy: none
+		sourceColumn: payer
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Payer = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS01", "HealthcareDataWarehouse"),
+				    gold_vw_Dim_Payer = Source{[Schema="gold",Item="vw_Dim_Payer"]}[Data]
+				in
+				    gold_vw_Dim_Payer
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

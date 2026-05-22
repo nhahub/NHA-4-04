@@ -1,0 +1,40 @@
+table Dim_Doctor
+	lineageTag: 7e18b923-4618-4bfd-92b1-27dec6e92f8f
+
+	column doctor_id
+		dataType: string
+		lineageTag: 739e49c8-6888-4924-994c-c8ec734b4098
+		summarizeBy: none
+		sourceColumn: doctor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column doctor_name
+		dataType: string
+		lineageTag: ccb5571a-b76b-4aef-93c6-0cc97bbedd05
+		summarizeBy: none
+		sourceColumn: doctor_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column doctor_specialty
+		dataType: string
+		lineageTag: 10d05509-a221-4941-b21f-0b2fc29a80b8
+		summarizeBy: none
+		sourceColumn: doctor_specialty
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Doctor = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS01", "HealthcareDataWarehouse"),
+				    gold_vw_Dim_Doctor = Source{[Schema="gold",Item="vw_Dim_Doctor"]}[Data]
+				in
+				    gold_vw_Dim_Doctor
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,110 @@
+table Dim_Date
+	lineageTag: 3d886b9a-8509-4892-952c-2b6119bced78
+
+	measure Total_Occupied_Bed_Days = SUM(''[actual_los_days])
+		lineageTag: 957bcb0f-e2bd-4f92-84a3-fdd76552a0cb
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 19ce551e-083e-4261-b0ba-94fd2d2ca23d
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3702b115-65b4-43da-bc89-db007e6c0476
+		summarizeBy: none
+		sourceColumn: FullDate
+
+		variation Variation
+			isDefault
+			relationship: c66d6980-0ad1-4a37-8a0e-8f6c117b1d72
+			defaultHierarchy: LocalDateTable_371aa445-1181-4db1-99e0-82e8de5cd22c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: f24fa8ca-5937-4942-b551-e4563dd31392
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 3eefde7e-ebde-445a-b8ed-248702f25bd5
+		summarizeBy: sum
+		sourceColumn: Month
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: fefdec1e-f0c5-49b9-b656-cda133f99210
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: Month
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 840ddf40-1e86-4f20-a323-6e205eed3fe2
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayName
+		dataType: string
+		lineageTag: cda15fdd-0c2d-478e-8be1-83ec7a5e823e
+		summarizeBy: none
+		sourceColumn: DayName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 818c381f-e496-4837-b51a-ee3c7b766f30
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		dataType: int64
+		formatString: 0
+		lineageTag: 47b6fb2f-5664-4e35-ac38-44a79f986be5
+		summarizeBy: sum
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Date = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS01", "HealthcareDataWarehouse"),
+				    gold_vw_Dim_Date = Source{[Schema="gold",Item="vw_Dim_Date"]}[Data]
+				in
+				    gold_vw_Dim_Date
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

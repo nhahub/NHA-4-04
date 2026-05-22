@@ -1,0 +1,32 @@
+table Dim_Diagnosis
+	lineageTag: cd93a1a4-9334-4e43-8157-c6a537cb8a79
+
+	column diagnosis_code
+		dataType: string
+		lineageTag: 4a8e2176-edff-410c-bc3a-780828bcff49
+		summarizeBy: none
+		sourceColumn: diagnosis_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column diagnosis_display
+		dataType: string
+		lineageTag: 4a297ab5-be2a-4570-aa9a-46432a46da1e
+		summarizeBy: none
+		sourceColumn: diagnosis_display
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Diagnosis = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS01", "HealthcareDataWarehouse"),
+				    gold_vw_Dim_Diagnosis = Source{[Schema="gold",Item="vw_Dim_Diagnosis"]}[Data]
+				in
+				    gold_vw_Dim_Diagnosis
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

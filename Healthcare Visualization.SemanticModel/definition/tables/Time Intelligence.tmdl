@@ -1,0 +1,61 @@
+table 'Time Intelligence'
+	lineageTag: de3ec53f-7a59-4338-bfba-5bbcb963da11
+
+	calculationGroup
+
+		calculationItem YTD = ```
+				
+				    TOTALYTD(SELECTEDMEASURE(), Dim_Date[FullDate])
+				```
+
+		calculationItem MTD = ```
+				
+				    TOTALMTD(SELECTEDMEASURE(), Dim_Date[FullDate])
+				```
+
+		calculationItem QTD = TOTALQTD(SELECTEDMEASURE(), Dim_Date[FullDate])
+
+		calculationItem PY = CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR(Dim_Date[FullDate]))
+
+		calculationItem PM = CALCULATE(SELECTEDMEASURE(), DATEADD(Dim_Date[FullDate], -1, MONTH))
+
+		calculationItem Current = SELECTEDMEASURE()
+
+		calculationItem 'YoY %' = ```
+				
+				VAR CurrentValue = SELECTEDMEASURE()
+				VAR PrevYearValue = CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR(Dim_Date[FullDate]))
+				RETURN 
+				DIVIDE(CurrentValue - PrevYearValue, PrevYearValue)
+				```
+
+			formatStringDefinition = "0.00%"
+
+		calculationItem 'MoM %' = ```
+				
+				VAR CurrentValue = SELECTEDMEASURE()
+				VAR PrevMonthValue = CALCULATE(SELECTEDMEASURE(), DATEADD(Dim_Date[FullDate], -1, MONTH))
+				RETURN 
+				DIVIDE(CurrentValue - PrevMonthValue, PrevMonthValue)
+				```
+
+			formatStringDefinition = "0.00%"
+
+	column 'Calculation group column'
+		dataType: string
+		lineageTag: c4e3658d-a5d2-4384-b25a-05f935f9f60f
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: 27841035-45cf-4446-97d4-703bea0add4b
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

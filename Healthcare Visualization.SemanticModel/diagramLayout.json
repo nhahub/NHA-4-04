@@ -1,0 +1,368 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 665.42541003672613,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1013.0922410481209,
+            "y": 0
+          },
+          "nodeIndex": "Dim_Diagnosis",
+          "nodeLineageTag": "110db987-c367-472c-a748-46cc6c1fb284",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 337.0466830083102,
+            "y": 531.84562496045328
+          },
+          "nodeIndex": "Dim_Doctor",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 205.54025777289871,
+            "y": -50
+          },
+          "nodeIndex": "Dim_Nurse",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 959.14333227936777,
+            "y": 522.52373023922053
+          },
+          "nodeIndex": "Dim_Patient",
+          "nodeLineageTag": "04bc025a-5162-4fb9-8ff1-3029734dc7c3",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 294.79076865884377
+          },
+          "nodeIndex": "Dim_Payer",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 665.42541003672613,
+            "y": 122.4478875449374
+          },
+          "nodeIndex": "Fact_Admissions",
+          "nodeLineageTag": "c9413683-8a8c-4b4b-80f3-17fb1e880282",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1958.8099989460343,
+            "y": 39.595198452943578
+          },
+          "nodeIndex": "KPIs Measure",
+          "nodeLineageTag": "33e2d59c-297a-4f48-82d4-cbcecd5a1ec6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1836.1433322793678,
+            "y": 407.26186511961026
+          },
+          "nodeIndex": "Time Intelligence",
+          "nodeLineageTag": "de3ec53f-7a59-4338-bfba-5bbcb963da11",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1413.4766656127008,
+            "y": 234.92853178627692
+          },
+          "nodeIndex": "Dim_Date",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 9
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 60,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 1,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 332.9437757045132,
+            "y": 123.93536911947291
+          },
+          "nodeIndex": "Fact_Admissions",
+          "nodeLineageTag": "c9413683-8a8c-4b4b-80f3-17fb1e880282",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        }
+      ],
+      "name": "Dim_Date",
+      "zoomValue": 70,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 2,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 964.30537368656428,
+            "y": 216.14505930529452
+          },
+          "nodeIndex": "Dim_Patient",
+          "nodeLineageTag": "04bc025a-5162-4fb9-8ff1-3029734dc7c3",
+          "size": {
+            "height": 174.22123145900156,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 352.49506015629618,
+            "y": 81.269010503696052
+          },
+          "nodeIndex": "Fact_Admissions",
+          "nodeLineageTag": "c9413683-8a8c-4b4b-80f3-17fb1e880282",
+          "size": {
+            "height": 436.82577148683782,
+            "width": 234
+          },
+          "zIndex": 1
+        }
+      ],
+      "name": "Dim_Patient",
+      "zoomValue": 50.429096251532982,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 3,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 987.95057845325027,
+            "y": 278.36271715760319
+          },
+          "nodeIndex": "Dim_Diagnosis",
+          "nodeLineageTag": "110db987-c367-472c-a748-46cc6c1fb284",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 352.49506015629618,
+            "y": 200.2479422313811
+          },
+          "nodeIndex": "Fact_Admissions",
+          "nodeLineageTag": "c9413683-8a8c-4b4b-80f3-17fb1e880282",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        }
+      ],
+      "name": "Dim_Diagnosis",
+      "zoomValue": 50.429096251532982,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 4,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 844.90709187676953,
+            "y": 233.20097912011965
+          },
+          "nodeIndex": "Dim_Nurse",
+          "nodeLineageTag": "d66b3aeb-25bd-4005-ae4f-5e0007cacf29",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 352.49506015629618,
+            "y": 200.2479422313811
+          },
+          "nodeIndex": "Fact_Admissions",
+          "nodeLineageTag": "c9413683-8a8c-4b4b-80f3-17fb1e880282",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        }
+      ],
+      "name": "Dim_Nurse",
+      "zoomValue": 50.429096251532982,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 5,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1034.0269744986645,
+            "y": 277.66432925106977
+          },
+          "nodeIndex": "Dim_Doctor",
+          "nodeLineageTag": "52fb1b8b-4442-4454-b3e2-f5262ebbaa97",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 352.49506015629618,
+            "y": 200.2479422313811
+          },
+          "nodeIndex": "Fact_Admissions",
+          "nodeLineageTag": "c9413683-8a8c-4b4b-80f3-17fb1e880282",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        }
+      ],
+      "name": "Dim_Doctor",
+      "zoomValue": 50.429096251532982,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 6,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1018.6264979600579,
+            "y": 289.7739280443127
+          },
+          "nodeIndex": "Dim_Payer",
+          "nodeLineageTag": "a1ce2fb2-c39f-4287-8d8e-01a0f0b3eb8b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 352.49506015629618,
+            "y": 200.2479422313811
+          },
+          "nodeIndex": "Fact_Admissions",
+          "nodeLineageTag": "c9413683-8a8c-4b4b-80f3-17fb1e880282",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        }
+      ],
+      "name": "Dim_Payer",
+      "zoomValue": 50.429096251532982,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

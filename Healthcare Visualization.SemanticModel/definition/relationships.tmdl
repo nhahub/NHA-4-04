@@ -1,0 +1,64 @@
+relationship c66d6980-0ad1-4a37-8a0e-8f6c117b1d72
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Date.FullDate
+	toColumn: LocalDateTable_371aa445-1181-4db1-99e0-82e8de5cd22c.Date
+
+relationship 9d14d194-8bb3-4266-9097-923e4f74e70a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Admissions.ingested_at
+	toColumn: LocalDateTable_df321465-9709-44e3-a858-2855450118f2.Date
+
+relationship 84a8bc69-1e5b-4f4a-86e1-5f6c572c9540
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Admissions.triage_timestamp
+	toColumn: LocalDateTable_0c969ec8-48be-4bab-b0da-3f12c64cbd37.Date
+
+relationship c43fbd58-108d-4a93-8504-300de2b114ae
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Admissions.physician_assessment_timestamp
+	toColumn: LocalDateTable_13a7ee2f-c02d-4724-80a2-b0ccff10a933.Date
+
+relationship 1e914b69-e03b-410b-ac0f-5a28821dad55
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Admissions.admit_timestamp
+	toColumn: LocalDateTable_9a29fc9b-20d3-41a3-b96c-446a921ebcfb.Date
+
+relationship 59a9e55e-3dec-442b-9a89-f0dfb3d16061
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Admissions.bed_request_time
+	toColumn: LocalDateTable_612a43c8-0767-482a-b5b4-e2201387a00e.Date
+
+relationship 0f1ec576-dba9-49a5-b40c-485af9c25141
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Admissions.bed_assign_time
+	toColumn: LocalDateTable_4317b234-6d93-40ac-88a5-e972bc667bf7.Date
+
+relationship 0c06b0f6-916e-491c-8ecd-a522a462fca7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Admissions.discharge_timestamp
+	toColumn: LocalDateTable_aba2e52a-6cac-4ed2-a280-13fe12d3f9a5.Date
+
+relationship AutoDetected_489cd012-ba06-4ddf-a384-17d961ff277b
+	fromColumn: Fact_Admissions.diagnosis_code
+	toColumn: Dim_Diagnosis.diagnosis_code
+
+relationship AutoDetected_af2525e2-1175-4cdb-9da5-356a5d4d9608
+	fromColumn: Fact_Admissions.doctor_id
+	toColumn: Dim_Doctor.doctor_id
+
+relationship AutoDetected_82d16748-0601-4c42-8c3a-3d85e3b0b762
+	fromColumn: Fact_Admissions.nurse_id
+	toColumn: Dim_Nurse.nurse_id
+
+relationship AutoDetected_62fedd68-ebc8-4440-8664-627b5e021686
+	fromColumn: Fact_Admissions.patient_id
+	toColumn: Dim_Patient.patient_id
+
+relationship AutoDetected_c4ba7bf7-cd57-4ce8-a370-f71011eb14fe
+	fromColumn: Fact_Admissions.payer_id
+	toColumn: Dim_Payer.payer_id
+
+relationship c4f26ae1-e897-871d-2b1f-6759d7728f8f
+	fromColumn: Fact_Admissions.AdmitDateKey
+	toColumn: Dim_Date.DateKey
+

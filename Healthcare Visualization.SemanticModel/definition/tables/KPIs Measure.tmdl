@@ -1,0 +1,647 @@
+table 'KPIs Measure'
+	lineageTag: 33e2d59c-297a-4f48-82d4-cbcecd5a1ec6
+
+	measure 'Total Admissions' = ```
+			
+			    DISTINCTCOUNT(
+			        Fact_Admissions[encounter_id]
+			        )
+			```
+		formatString: 0
+		displayFolder: Executive KPIs
+		lineageTag: 9f2df711-df8e-4b0f-931d-2ef49de24603
+
+	measure 'Avg Length of Stay' = ```
+			
+			    AVERAGE(
+			        Fact_Admissions[true_los_days]
+			        )
+			```
+		displayFolder: Executive KPIs
+		lineageTag: 0db8f3b3-3829-42a9-8d45-2fdf8106cf16
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Expected Revenue' =
+			
+			[Insurance Revenue] + [Patient Revenue]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Executive KPIs
+		lineageTag: 84eebe29-4551-48fb-bb6e-b311fa418493
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'High Satisfaction %' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        [Total Admissions],
+			        Fact_Admissions[satisfaction_band] = "High"
+			    ),
+			    [Total Admissions]
+			)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		displayFolder: Executive KPIs
+		lineageTag: 65aff9b4-00f7-44ac-9902-1403588e74f2
+
+	measure 'HAI Rate %' = ```
+			
+			
+			    DIVIDE(
+			
+			        SUMX(
+			
+			            Fact_Admissions, 
+			
+			            IF(Fact_Admissions[hai_flag] = TRUE, 1, 0)
+			
+			        ),
+			
+			        [Total Admissions]
+			
+			    )
+			 
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Clinical & Safety KPIs
+		lineageTag: 10b12b57-ea4b-4244-9901-8997d3c1e96f
+
+	measure '30-Day Readmission Rate %' = ```
+			
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS(Fact_Admissions), 
+			        Fact_Admissions[is_readmit_30d] = TRUE()
+			    ),
+			    [Total Admissions],
+			    0
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Clinical & Safety KPIs
+		lineageTag: 568b9cb8-3ec9-4824-af78-5536f90cbfaa
+
+	measure 'Hypertensive Crisis Rate %' = ```
+			
+			    DIVIDE(
+			        CALCULATE(
+			            COUNTROWS(Fact_Admissions), 
+			            Fact_Admissions[hypertensive_crisis_flag] = TRUE
+			        ),
+			        [Total Admissions]
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Clinical & Safety KPIs
+		lineageTag: 07a9e7a2-bdb6-47cc-9c29-b1678d690008
+
+	measure 'Safety Incident Rate %' = ```
+			
+			    DIVIDE(
+			        CALCULATE(
+			            COUNTROWS(Fact_Admissions), 
+			            Fact_Admissions[safety_incident_flag] = TRUE
+			        ),
+			        [Total Admissions]
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Clinical & Safety KPIs
+		lineageTag: de0ad138-3610-4911-90a3-b360fe43f59d
+
+	measure 'Avg Medication Adherence' = ```
+			
+			    AVERAGE(
+			        Fact_Admissions[medication_adherence_pdc]
+			        )
+			```
+		displayFolder: Clinical & Safety KPIs
+		lineageTag: b00c15a3-9ecf-431d-8a67-01b4d157017c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Diabetic Poor Control Rate %' = ```
+			
+			DIVIDE(
+			    SUM(Fact_Admissions[hedis_hba1c_poor_control]), 
+			    CALCULATE([Total Admissions], Fact_Admissions[has_diabetes] = 1)
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Clinical & Safety KPIs
+		lineageTag: da147007-7e76-4494-b1bb-a4da4308c096
+
+	measure 'Avg Doctor Communication Score' = ```
+			
+			    AVERAGE(
+			        Fact_Admissions[doctor_communication]
+			        )
+			```
+		displayFolder: Patient Experience KPIs
+		lineageTag: 11f6b5fc-2a1f-4a9b-9335-f1fe4ed414e4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Nurse Communication Score' = ```
+			
+			    AVERAGE(
+			        Fact_Admissions[nurse_communication]
+			        )
+			```
+		displayFolder: Patient Experience KPIs
+		lineageTag: 8a5da5e1-db58-4a67-8ef5-d4ee325e6d39
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Cleanliness Score' = ```
+			
+			    AVERAGE(
+			        Fact_Admissions[cleanliness]
+			        )
+			```
+		displayFolder: Patient Experience KPIs
+		lineageTag: 3816af14-23e6-4d44-b48c-dca522d406fc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Actual Wait Time' = ```
+			
+			    AVERAGE(
+			        Fact_Admissions[actual_wait_time]
+			        )
+			```
+		displayFolder: Operational KPIs
+		lineageTag: 612921b1-3311-491b-8847-c3b0bb902f20
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Perceived Wait Time' = ```
+			
+			    AVERAGE(
+			        Fact_Admissions[reported_wait_time]
+			        )
+			```
+		displayFolder: Operational KPIs
+		lineageTag: 7bbfda7d-f0ff-4b57-bc64-7019134fe845
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SLA Breach Rate' = ```
+			
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS(Fact_Admissions), 
+			        Fact_Admissions[sla_breached_flag] = TRUE()
+			    ),
+			    [Total Admissions],
+			    0
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Operational KPIs
+		lineageTag: 5185224b-790a-4990-b43d-d825ba2a5a05
+
+	measure 'Total Submitted Charges' = ```
+			
+			    SUM(
+			        Fact_Admissions[submitted_charge_usd]
+			        )
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Financial KPIs
+		lineageTag: ff040680-cc86-411f-b55c-745eddc2c0a5
+
+	measure 'Average Write-off %' =
+			
+			DIVIDE(
+			    SUM(Fact_Admissions[contractual_adjustment]),
+			    SUM(Fact_Admissions[submitted_charge_usd]),
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Financial KPIs
+		lineageTag: fa66e4fe-b770-4735-b641-23d1529f8cde
+
+	measure 'Claim Denial Rate %' = ```
+			
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS(Fact_Admissions), 
+			        Fact_Admissions[claim_denial_flag] = TRUE
+			    ),
+			    [Total Admissions],
+			    0
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Financial KPIs
+		lineageTag: f7c61e67-0488-41db-8166-881b1702b736
+
+	measure 'Net Billing Errors' =
+			
+			SUM(
+			    Fact_Admissions[billing_error_amount]
+			    )
+		formatString: 0.00
+		displayFolder: Financial KPIs
+		lineageTag: fd6adb84-daf7-4cc8-b186-515686e61679
+
+	measure 'Absolute Billing Errors' =
+			
+			SUMX(
+			    Fact_Admissions,
+			    ABS(Fact_Admissions[billing_error_amount])
+			)
+		displayFolder: Financial KPIs
+		lineageTag: aa353d21-ca0b-4426-a289-213f1250c407
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Overtime Hours' = ```
+			
+			    SUM(
+			        Fact_Admissions[overtime_hours]
+			        )
+			```
+		displayFolder: HR KPIs
+		lineageTag: 60a8ea80-08c3-49db-a903-253114ee5d9c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Overloaded Shifts %' = ```
+			
+			    DIVIDE(
+			        SUM(
+			            Fact_Admissions[is_overloaded]
+			            ),
+			             [Total Admissions]
+			             )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: HR KPIs
+		lineageTag: fe2289b1-e39b-4dbb-b1df-9e1c5deb1ff1
+
+	measure 'High Burnout Rate' = ```
+			
+			VAR HighBurnoutStaff = 
+			    CALCULATE(
+			        [Total Active Nurses], 
+			        Fact_Admissions[staff_burnout_category] = "High Risk"
+			    )
+			RETURN 
+			    DIVIDE(HighBurnoutStaff, [Total Active Nurses], 0)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: HR KPIs
+		lineageTag: 6870afad-b6c6-4056-9f7f-c8cee651f42e
+
+	measure 'Critical Turnover Risk %' = ```
+			
+			VAR CriticalTurnoverStaff = 
+			    CALCULATE(
+			        [Total Active Nurses], 
+			        Fact_Admissions[turnover_risk_band] = "High Risk"
+			    )
+			RETURN 
+			    (DIVIDE(CriticalTurnoverStaff, [Total Active Nurses], 0) * 100) & "%"
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: HR KPIs
+		lineageTag: 7acd1366-ab84-4173-8e40-5b3e250f3c4d
+
+	measure 'Avg Bed Lag Time (Mins)' = ```
+			
+			    AVERAGE(
+			        Fact_Admissions[bed_lag_mins]
+			        )
+			```
+		displayFolder: Operational KPIs
+		lineageTag: 779684ee-7f0c-4f0d-9d6c-9a63a4f3a247
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Telehealth Adoption Rate %' = ```
+			
+			    DIVIDE(
+			        SUM(
+			            Fact_Admissions[telehealth_used_flag]
+			            ),
+			             [Total Admissions]
+			             )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Patient Experience KPIs
+		lineageTag: 9a5eecc0-e3b4-400e-9045-a5fd7e8aad3a
+
+	measure 'Min Length of Stay' = ```
+			
+			    MIN(
+			        Fact_Admissions[true_los_days]
+			        )
+			```
+		displayFolder: Operational KPIs
+		lineageTag: 9355e6f4-1ab6-42da-a8b5-e507d65410b3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Max Length of Stay' = ```
+			
+			    MAX(
+			        Fact_Admissions[true_los_days]
+			        )
+			```
+		displayFolder: Operational KPIs
+		lineageTag: 843cab21-7d31-4cba-9ad6-0692b993a96d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg LOS Variance' = ```
+			
+			    AVERAGE(
+			        Fact_Admissions[LOS_Prediction_Variance]
+			        )
+			```
+		displayFolder: ML KPIs
+		lineageTag: 0b5077a6-5b07-4a1d-aff5-7e403590fa3a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ML MAE (LOS)' = ```
+			
+			    AVERAGEX(
+			        Fact_Admissions, ABS(Fact_Admissions[LOS_Prediction_Variance])
+			        )
+			```
+		displayFolder: ML KPIs
+		lineageTag: 921a5db2-fc52-4514-89f1-c7fb231356b4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Predicted Incident Rate' =
+			
+			DIVIDE(
+			    CALCULATE(COUNTROWS(Fact_Admissions), Fact_Admissions[ML_safety_incident_flag] = 1),
+			    COUNTROWS(Fact_Admissions)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: ML KPIs
+		lineageTag: 9ca71c4e-beea-4430-b236-2a0bc18b66e7
+
+	measure 'Critical Risk Patients' = ```
+			
+			CALCULATE(
+			    COUNTROWS('Fact_Admissions'), 
+			    'Fact_Admissions'[ML_Risk_Band] = "Critical Risk"
+			)
+			```
+		displayFolder: ML KPIs
+		lineageTag: e17966c7-417b-4c99-8eb8-ab6e0661f813
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Overstay Ratio %' =
+			
+			DIVIDE(
+			    CALCULATE(COUNTROWS(Fact_Admissions), Fact_Admissions[LOS_Efficiency_Status] = "Over Predicted LOS"),
+			    COUNTROWS(Fact_Admissions)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: ML KPIs
+		lineageTag: f708b4fa-9e46-430e-969e-022144bbb740
+
+	measure 'Profit Prediction Gap' =
+			
+			[Total Expected Revenue]
+			-
+			SUM(Fact_Admissions[ML_predicted_total_cost])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: ML KPIs
+		lineageTag: 4c57c691-2e8c-4834-9b51-5c08b4f07070
+
+	measure 'Total Active Nurses' = DISTINCTCOUNT(Fact_Admissions[nurse_id])
+		displayFolder: HR KPIs
+		lineageTag: 1de2c5ef-3ae3-4bca-a809-7611c05c0c31
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Charges' =
+			
+			SUM(Fact_Admissions[submitted_charge_usd])
+		displayFolder: Financial KPIs
+		lineageTag: 92dbdcd7-9475-42dd-ba09-04da30e91160
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Insurance Revenue' =
+			
+			SUM(Fact_Admissions[allowed_amount_usd])
+		displayFolder: Financial KPIs
+		lineageTag: 48fc3211-0cff-41ab-b0c2-2fe3982b03a1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Patient Revenue' =
+			
+			SUM(Fact_Admissions[patient_responsibility_usd])
+		displayFolder: Financial KPIs
+		lineageTag: 590ad8c1-060b-4053-88d7-4c3da6401727
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue Leakage' =
+			
+			[Gross Charges] - [Total Expected Revenue]
+		displayFolder: Financial KPIs
+		lineageTag: 52c39e34-6f90-4cb2-bbd1-64242b9844c7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Insurance Leakage' =
+			
+			[Gross Charges] - [Insurance Revenue]
+		displayFolder: Financial KPIs
+		lineageTag: ed6a85da-6d4f-4956-87c4-af91bd32420c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Low Medication Adherence %' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        [Total Admissions],
+			        Fact_Admissions[medication_adherence_pdc] < 0.8
+			    ),
+			    [Total Admissions]
+			)
+		displayFolder: Clinical & Safety KPIs
+		lineageTag: 2ef5f802-239e-4a2b-a3da-098822fc26a7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '48h Follow-up Rate %' =
+			
+			DIVIDE(
+			    SUM(Fact_Admissions[follow_up_within_48h_flag]),
+			    [Total Admissions]
+			)
+		displayFolder: Patient Experience KPIs
+		lineageTag: 3083b805-0536-4723-8f98-6fffcf9e406d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Severity Index' =
+			
+			AVERAGE(Fact_Admissions[severity_index])
+		displayFolder: Clinical & Safety KPIs
+		lineageTag: 060b6e06-9371-47b1-8813-22ca16086e67
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Complex Patients Rate %' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        [Total Admissions],
+			        Fact_Admissions[comorbidity_tier] = "Complex"
+			    ),
+			    [Total Admissions]
+			)
+		displayFolder: Clinical & Safety KPIs
+		lineageTag: 84dbc3f6-8847-4bea-959a-c73392f34852
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Patients Per Nurse' =
+			
+			AVERAGE(Fact_Admissions[patients_per_nurse_ratio])
+		displayFolder: HR KPIs
+		lineageTag: 6a1f8f9e-3972-48ba-b397-476fabafbdaa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Contractual Adjustment' = SUM (Fact_Admissions[contractual_adjustment])
+		displayFolder: Financial KPIs
+		lineageTag: 6a4bb6ad-dccf-4e17-9705-a81b04c104d2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total ML Predicted Cost' = SUM(Fact_Admissions[ML_predicted_total_cost])
+		displayFolder: ML KPIs
+		lineageTag: ff06ffb0-3b5e-41ed-b728-f74862c3aab6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Denied Claims' = ```
+			
+			CALCULATE(
+			    COUNTROWS(Fact_Admissions), 
+			    Fact_Admissions[claim_denial_flag] = TRUE
+			)
+			```
+		displayFolder: Financial KPIs
+		lineageTag: b5bc927c-70ae-469f-b511-1d0d57d941f9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Avg_ML_Predicted_LOS = AVERAGE('Fact_Admissions'[ML_predicted_los_days])
+		displayFolder: ML KPIs
+		lineageTag: 8606c9d7-4775-45be-847e-2f2699bb5614
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Bed Occupancy Rate %' =
+			
+			DIVIDE(
+			    SUMX(
+			        Fact_Admissions,
+			        Fact_Admissions[bed_occupancy_pct] * Fact_Admissions[true_los_days]
+			    ),
+			    SUM(Fact_Admissions[true_los_days]),
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1319dbef-b45a-4688-b8c1-5dbc5352545d
+
+	measure Avg_Staff_Burnout_Score = AVERAGE(Fact_Admissions[burnout_cynicism_mbi])
+		lineageTag: 29418af5-6fa1-40ac-a8bb-a91208b2e532
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Avg_Patient_To_Staff_Ratio = ```
+			
+			DIVIDE(
+			    [Total Admissions], 
+			    SUM(Fact_Admissions[shift_hours]), 
+			    0
+			)
+			```
+		lineageTag: 6087e56e-3b40-4ef7-b0dc-c43166efd7d5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Low Satisfaction %' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        [Total Admissions],
+			        Fact_Admissions[satisfaction_band] = "Low"
+			    ),
+			    [Total Admissions]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4e69f323-3578-4e40-a337-4d1ee27b067b
+
+	measure 'Critical Admission' = ```
+			
+			    CALCULATE(
+			        [Total Admissions],
+			        Fact_Admissions[ML_Risk_Band]= "Critical Risk")
+			```
+		lineageTag: 67cd7d37-6a4a-4bf9-9b07-8363fe498ffa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Low Admission' = ```
+			
+			    CALCULATE(
+			        [Total Admissions],
+			        Fact_Admissions[ML_Risk_Band]= "Low Risk")
+			```
+		lineageTag: 70e5f70b-d70f-482a-91eb-c895e5b809d5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Moderate Admission' = ```
+			
+			    CALCULATE(
+			        [Total Admissions],
+			        Fact_Admissions[ML_Risk_Band]= "Moderate Risk")
+			```
+		lineageTag: 184d9539-40f5-4537-a8b4-55253d5f556d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Burnout' = AVERAGE(Fact_Admissions[burnout_cynicism_mbi])
+		lineageTag: a4ef4fd6-f104-4ec3-9be5-ac426a920db1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Overtime' = AVERAGE(Fact_Admissions[overtime_hours])
+		lineageTag: e49d6f40-c5c5-4e4b-8523-ef78acef77ac
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'KPIs Measure' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMjRUio0FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", Int64.Type}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

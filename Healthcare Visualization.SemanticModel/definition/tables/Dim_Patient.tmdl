@@ -1,0 +1,57 @@
+table Dim_Patient
+	lineageTag: 08460563-3407-4c9a-8b1d-df269116fe0e
+
+	column patient_id
+		dataType: string
+		lineageTag: 56d7c9b9-be67-447e-9bdc-38cabd3e3caa
+		summarizeBy: none
+		sourceColumn: patient_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column patient_name
+		dataType: string
+		lineageTag: 304609db-7873-4d3e-86f1-cc9420fb05e0
+		summarizeBy: none
+		sourceColumn: patient_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column birth_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ccf4b8c-b5f7-45f4-8844-84b60583fabe
+		summarizeBy: none
+		sourceColumn: birth_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column sex
+		dataType: string
+		lineageTag: 69dee0de-c507-4678-8a58-1a02c2cf3e4c
+		summarizeBy: none
+		sourceColumn: sex
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 8323c37d-7de1-47aa-ace5-5b62341de1af
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Patient = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS01", "HealthcareDataWarehouse"),
+				    gold_vw_Dim_Patient = Source{[Schema="gold",Item="vw_Dim_Patient"]}[Data]
+				in
+				    gold_vw_Dim_Patient
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
