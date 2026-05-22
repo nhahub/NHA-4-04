@@ -1,0 +1,131 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "b275eed41ceb894b2e04",
+  "position": {
+    "x": 661.66666666666674,
+    "y": 495,
+    "z": 6000,
+    "height": 225,
+    "width": 618.33333333333337,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Admissions"
+                    }
+                  },
+                  "Property": "unit_assigned"
+                }
+              },
+              "queryRef": "Fact_Admissions.unit_assigned",
+              "nativeQueryRef": "unit_assigned",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KPIs Measure"
+                    }
+                  },
+                  "Property": "Total Admissions"
+                }
+              },
+              "queryRef": "KPIs Measure.Total Admissions",
+              "nativeQueryRef": "Total Admissions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KPIs Measure"
+                    }
+                  },
+                  "Property": "Avg Length of Stay"
+                }
+              },
+              "queryRef": "KPIs Measure.Avg Length of Stay",
+              "nativeQueryRef": "Avg Length of Stay"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KPIs Measure"
+                    }
+                  },
+                  "Property": "Avg Nurse Communication Score"
+                }
+              },
+              "queryRef": "KPIs Measure.Avg Nurse Communication Score",
+              "nativeQueryRef": "Avg Nurse Communication Score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KPIs Measure"
+                    }
+                  },
+                  "Property": "Avg Doctor Communication Score"
+                }
+              },
+              "queryRef": "KPIs Measure.Avg Doctor Communication Score",
+              "nativeQueryRef": "Avg Doctor Communication Score"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "KPIs Measure"
+                  }
+                },
+                "Property": "Total Admissions"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
