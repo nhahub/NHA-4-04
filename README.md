@@ -48,16 +48,15 @@ The data warehouse segregates data into distinct schemas representing progressiv
 ## 🐍 Python Automation (The Bridge)
 While data transformations happen deep within the database engine following an **ELT (Extract-Load-Transform)** pattern, Python controls the operational sequence:
 
-1.  **Data Simulation:** Simulates daily hospital interactions (admissions, clinical updates) via `Faker` to generate `New_Generated_Dataset.csv`.
-2.  **ML Inference:** Runs trained models on incoming data to predict safety risk markers, length of stay (LOS), and projected costs, saving outcomes to `ML_Results_Handover_Final.csv`.
-3.  **Database Orchestration:** Opens secure connections via `pyodbc`/`sqlalchemy` and systematically triggers the stored procedures in sequence using the `schedule` engine:
-```sql
-    EXEC ops.sp_run_healthcare_staging_load;
-    EXEC ops.sp_run_healthcare_bronze_load;
-    EXEC ops.sp_run_healthcare_silver_load;
-    ```
+```markdown
+1. **Data Simulation:** Simulates daily hospital interactions (admissions, clinical updates) via `Faker` to generate `New_Generated_Dataset.csv`.
+2. **ML Inference:** Runs trained models on incoming data to predict safety risk markers, length of stay (LOS), and projected costs, saving outcomes to `ML_Results_Handover_Final.csv`.
+3. **Database Orchestration:** Opens secure connections via `pyodbc`/`sqlalchemy` and systematically triggers the stored procedures in sequence using the `schedule` engine:
 
----
+```sql
+EXEC ops.sp_run_healthcare_staging_load;
+EXEC ops.sp_run_healthcare_bronze_load;
+EXEC ops.sp_run_healthcare_silver_load;
 
 ## 📊 Data Modeling, EDA & Power BI
 * **Exploratory Data Analysis (EDA):** Pre-pipeline Python EDA identified structural data inconsistencies, missing value patterns, and medical correlation factors. These findings directly guided the SQL categorical bucketing logic.
