@@ -48,7 +48,8 @@ The data warehouse segregates data into distinct schemas representing progressiv
 ## 🐍 Python Automation (The Bridge)
 While data transformations happen deep within the database engine following an **ELT (Extract-Load-Transform)** pattern, Python controls the operational sequence:
 
-```markdown
+While data transformations happen deep within the database engine following an **ELT (Extract-Load-Transform)** pattern, Python controls the operational sequence:
+
 1. **Data Simulation:** Simulates daily hospital interactions (admissions, clinical updates) via `Faker` to generate `New_Generated_Dataset.csv`.
 2. **ML Inference:** Runs trained models on incoming data to predict safety risk markers, length of stay (LOS), and projected costs, saving outcomes to `ML_Results_Handover_Final.csv`.
 3. **Database Orchestration:** Opens secure connections via `pyodbc`/`sqlalchemy` and systematically triggers the stored procedures in sequence using the `schedule` engine:
