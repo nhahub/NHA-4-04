@@ -11,19 +11,6 @@ A Python-based automation wrapper acts as the pipeline's operational brain—gen
 ## 🏗️ Architecture Design
 The data warehouse segregates data into distinct schemas representing progressive layers of data maturity and cleanliness:
 
-```mermaid
-graph TD
-    A[Raw CSV & ML Outputs] --> B[⚡ staging Layer <br><i>Landing Zone - Truncated Daily</i>]
-    B --> C[📜 bronze Layer <br><i>Raw / History - Append-only SHA2_256</i>]
-    C --> D[🧹 silver Layer <br><i>Cleansed & Conformed - ML Merged</i>]
-    D --> E[👑 gold Layer <br><i>Business Analytics - Star Schema views</i>]
-    
-    style A fill:#f9f9f9,stroke:#333,stroke-width:1px
-    style B fill:#ffeaa7,stroke:#fdcb6e,stroke-width:2px
-    style C fill:#fab1a0,stroke:#e17055,stroke-width:2px
-    style D fill:#74b9ff,stroke:#0984e3,stroke-width:2px
-    style E fill:#55efc4,stroke:#00b894,stroke-width:2px
-
 *   **⚡ staging (Landing Zone):** A temporary, volatile layer where raw clinical CSV data and ML predictions are bulk-inserted. It is strictly truncated before every execution loop.
 *   **📜 bronze (Raw / History):** The append-only historical repository. It utilizes **Full Row Hashing (`SHA2_256`)** to maintain idempotency, ensuring only net-new records are appended. Metadata tracking columns (`ingested_at`, `batch_id`) are introduced here for lineage auditing.
 *   **🧹 silver (Cleansed & Conformed):** The core transformation layer. Data types are strictly cast, text formatting is standardized (names, state codes), and records are enriched with critical clinical logic (e.g., SLA breach tracking, patient age, readmission flags). This layer explicitly merges operational records with incoming Machine Learning model outputs.
