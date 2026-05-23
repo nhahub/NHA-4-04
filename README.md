@@ -103,7 +103,7 @@ SELECT * FROM ops.job_runs ORDER BY started_at DESC;
 
 ```sql
 SELECT * FROM ops.task_runs ORDER BY started_at DESC;
-```sql
+```
 
 [Dataset Link](https://drive.google.com/drive/folders/10ljJ6S1GMDfGrwa9dt0wI3JobSjW4ZqO?usp=drive_link) 
 
