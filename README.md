@@ -10,27 +10,20 @@ A Python-based automation wrapper acts as the pipeline's operational brain—gen
 
 ## 🏗️ Architecture Design
 The data warehouse segregates data into distinct schemas representing progressive layers of data maturity and cleanliness:
-[ Raw CSV / ML Outputs ]
-│
-▼
-┌──────────────────────────────────┐
-│     staging (Landing Zone)       │ ──► Volatile layer, truncated before every run
-└──────────────────────────────────┘
-│
-▼
-┌──────────────────────────────────┐
-│     bronze (Raw / History)       │ ──► Append-only historical archive with SHA2_256 hashing
-└──────────────────────────────────┘
-│
-▼
-┌──────────────────────────────────┐
-│  silver (Cleansed & Conformed)   │ ──► Parsed, enriched, and merged with ML predictions
-└──────────────────────────────────┘
-│
-▼
-┌──────────────────────────────────┐
-│    gold (Business Analytics)     │ ──► Star Schema (Fact/Dimension views) optimized for Power BI
-└──────────────────────────────────┘
+
+```mermaid
+graph TD
+    A[Raw CSV & ML Outputs] --> B[⚡ staging Layer <br><i>Landing Zone - Truncated Daily</i>]
+    B --> C[📜 bronze Layer <br><i>Raw / History - Append-only SHA2_256</i>]
+    C --> D[🧹 silver Layer <br><i>Cleansed & Conformed - ML Merged</i>]
+    D --> E[👑 gold Layer <br><i>Business Analytics - Star Schema views</i>]
+    
+    style A fill:#f9f9f9,stroke:#333,stroke-width:1px
+    style B fill:#ffeaa7,stroke:#fdcb6e,stroke-width:2px
+    style C fill:#fab1a0,stroke:#e17055,stroke-width:2px
+    style D fill:#74b9ff,stroke:#0984e3,stroke-width:2px
+    style E fill:#55efc4,stroke:#00b894,stroke-width:2px
+
 *   **⚡ staging (Landing Zone):** A temporary, volatile layer where raw clinical CSV data and ML predictions are bulk-inserted. It is strictly truncated before every execution loop.
 *   **📜 bronze (Raw / History):** The append-only historical repository. It utilizes **Full Row Hashing (`SHA2_256`)** to maintain idempotency, ensuring only net-new records are appended. Metadata tracking columns (`ingested_at`, `batch_id`) are introduced here for lineage auditing.
 *   **🧹 silver (Cleansed & Conformed):** The core transformation layer. Data types are strictly cast, text formatting is standardized (names, state codes), and records are enriched with critical clinical logic (e.g., SLA breach tracking, patient age, readmission flags). This layer explicitly merges operational records with incoming Machine Learning model outputs.
@@ -43,7 +36,7 @@ The data warehouse segregates data into distinct schemas representing progressiv
 *   **Database Engine:** Microsoft SQL Server (T-SQL)
 *   **ETL Orchestration & Scheduling:** Python (`schedule`, `pandas`, `pyodbc`, `sqlalchemy`)
 *   **Data Generation:** Python (`Faker`)
-*   **Machine Learning:** Python (`scikit-learn`, `XGBoost`)
+*   **Machine Learning:** Python (`scikit-learn`, `Logsitc Regressiion`)
 *   **Business Intelligence:** Power BI
 
 ---
@@ -79,16 +72,18 @@ While data transformations happen deep within the database engine following an *
 
 ---
 
-## 📊 Data Modeling, EDA & Power BI
-*   **Exploratory Data Analysis (EDA):** Pre-pipeline Python EDA identified structural data inconsistencies, missing value patterns, and medical correlation factors. These findings directly guided the SQL categorical bucketing logic.
-*   **Star Schema ERD:** Built out with 1 central Fact View connected cleanly to 6 independent Dimension views, minimizing join complexity and eliminating data redundancy during downstream querying.
-*   **Power BI Ready:** The `gold.vw_Fact_Admissions` view serves as a clean semantic source. It comes pre-packaged with:
-*   **ML Variance Analysis:** On-the-fly comparisons between actual clinical stay metrics vs machine learning predicted benchmarks (`true_los_days` vs `ML_predicted_los_days`).
-*   **Data Integrity Flags:** Time-sequence checks built directly into the SQL layer to flag anomalous data entry records.
-*   **Pre-grouped Categorical Bands:** Native categorization for Patient Severity, Comorbidity Index, and Satisfaction scores to speed up visual slicing.
-
+```markdown
 ---
 
+## 📊 Data Modeling, EDA & Power BI
+* **Exploratory Data Analysis (EDA):** Pre-pipeline Python EDA identified structural data inconsistencies, missing value patterns, and medical correlation factors. These findings directly guided the SQL categorical bucketing logic.
+* **Star Schema ERD:** Built out with 1 central Fact View connected cleanly to 6 independent Dimension views, minimizing join complexity and eliminating data redundancy during downstream querying.
+* **Power BI Ready:** The `gold.vw_Fact_Admissions` view serves as a clean semantic source. It comes pre-packaged with:
+    * **ML Variance Analysis:** On-the-fly comparisons between actual clinical stay metrics vs machine learning predicted benchmarks (`true_los_days` vs `ML_predicted_los_days`).
+    * **Data Integrity Flags:** Time-sequence checks built directly into the SQL layer to flag anomalous data entry records.
+    * **Pre-grouped Categorical Bands:** Native categorization for Patient Severity, Comorbidity Index, and Satisfaction scores to speed up visual slicing.
+
+---
 ## 🚀 Setup & Installation
 
 ### 1. Database Deployment
