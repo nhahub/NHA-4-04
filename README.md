@@ -96,10 +96,14 @@ Clinical Feed: D:\Final Graduation Project Healthcare\Dataset\New_Generated_Data
 ML Prediction Feed: D:\Final Graduation Project Healthcare\ML\ML_Results_Handover_Final.csv
 📜 Logging & Auditing
 -- Track execution status and job durations
+```sql
 SELECT * FROM ops.job_runs ORDER BY started_at DESC;
-
+```
 -- Review row processing metrics and step-level failures
+
+```sql
 SELECT * FROM ops.task_runs ORDER BY started_at DESC;
+```sql
 
 [Dataset Link](https://drive.google.com/drive/folders/10ljJ6S1GMDfGrwa9dt0wI3JobSjW4ZqO?usp=drive_link) 
 
