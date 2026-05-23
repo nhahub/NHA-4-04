@@ -59,9 +59,6 @@ While data transformations happen deep within the database engine following an *
 
 ---
 
-```markdown
----
-
 ## 📊 Data Modeling, EDA & Power BI
 * **Exploratory Data Analysis (EDA):** Pre-pipeline Python EDA identified structural data inconsistencies, missing value patterns, and medical correlation factors. These findings directly guided the SQL categorical bucketing logic.
 * **Star Schema ERD:** Built out with 1 central Fact View connected cleanly to 6 independent Dimension views, minimizing join complexity and eliminating data redundancy during downstream querying.
@@ -71,6 +68,7 @@ While data transformations happen deep within the database engine following an *
     * **Pre-grouped Categorical Bands:** Native categorization for Patient Severity, Comorbidity Index, and Satisfaction scores to speed up visual slicing.
 
 ---
+
 ## 🚀 Setup & Installation
 
 ### 1. Database Deployment
@@ -86,7 +84,7 @@ Execute the SQL DDL/DML scripts inside SQL Server Management Studio (SSMS) or Az
 ### 2. Environment Configuration
 Ensure Python 3.8+ is configured locally. Install required dependencies:
 ```bash
-pip install pandas pyodbc schedule faker scikit-learn xgboost sqlalchemy
+pip install pandas pyodbc schedule faker scikit-learn logstic regression sqlalchemy
 
 3. File Path Specifications
 Update the bulk insert file configurations within your STAGING LOAD routine to reflect your server architecture. Currently structured for:
