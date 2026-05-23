@@ -58,6 +58,7 @@ While data transformations happen deep within the database engine following an *
 EXEC ops.sp_run_healthcare_staging_load;
 EXEC ops.sp_run_healthcare_bronze_load;
 EXEC ops.sp_run_healthcare_silver_load;
+---
 
 ## 📊 Data Modeling, EDA & Power BI
 * **Exploratory Data Analysis (EDA):** Pre-pipeline Python EDA identified structural data inconsistencies, missing value patterns, and medical correlation factors. These findings directly guided the SQL categorical bucketing logic.
