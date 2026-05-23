@@ -86,6 +86,7 @@ Execute the SQL DDL/DML scripts inside SQL Server Management Studio (SSMS) or Az
 Ensure Python 3.8+ is configured locally. Install required dependencies:
 ```bash
 pip install pandas pyodbc schedule faker scikit-learn logstic regression sqlalchemy
+```
 
 3. File Path Specifications
 Update the bulk insert file configurations within your STAGING LOAD routine to reflect your server architecture. Currently structured for:
